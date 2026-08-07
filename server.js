@@ -1,0 +1,66 @@
+const express = require("express");
+const app = express();
+const port = 3000;
+app.use(express.json());
+
+
+//STATUS 200  - SUCESSO
+
+app.get('/usuarios', (req, res)=>{
+    res.status(200).json({
+        mensagem: 'Lista de usuários retornada com sucesso'
+    });
+});
+
+//STATUS  201  - SUCESSO
+app.post('/usuarios',(req, res)=>{
+    const usuario = req.body;
+
+    res.status(201).json({
+        mensagem: 'Usuário criado com sucesso',
+        usuario
+    });
+});
+
+//STATUS 400 ERRO DO CLIENTE
+app.post('/login', (req, res)=>{
+   
+});
+
+//401 AUTORIZACAO
+app.get('/perfil', (req, res)=>{
+    
+});
+
+//403 PERMISSAO
+app.get('/admin', (req, res)=>{
+    
+});
+
+
+// STATUS 404  NOT FOUND
+
+app.get('/produto/:id', (req, res)=>{
+    
+});
+
+
+//STATUS 500 INTERNAL SERVER ERROR
+
+app.get('/erro', (req, res)=>{   
+
+});
+
+
+// STATUS 422  UNIDADE NAO PROCESSAVEL
+
+app.post('/cadastro', (req, res)=>{
+   
+});
+
+
+
+
+app.listen(port, ()=>{
+    console.log(`Servidor rodando em htpp://localhost:${port}`);
+})
