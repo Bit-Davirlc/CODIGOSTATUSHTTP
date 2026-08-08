@@ -36,10 +36,27 @@ app.post("/login", (req, res) => {
 });
 
 //401 AUTORIZACAO
-app.get("/perfil", (req, res) => {});
+app.get("/perfil", (req, res) => {
+    const token = req.headers.authorization;
+
+    if(!token){
+        return res.status(401).json({
+            erro: 'Token não informado'
+        })
+    }
+
+    res.status(200).json({
+        mensagem: 'Perfil acessado'
+    })
+});
 
 //403 PERMISSAO
-app.get("/admin", (req, res) => {});
+app.get("/admin", (req, res) => {
+    const isAdmin = false;
+    if(!isAdmin){
+        return res.status(403).json({})
+    }
+});
 
 // STATUS 404  NOT FOUND
 
